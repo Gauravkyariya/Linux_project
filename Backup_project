@@ -27,3 +27,6 @@ do
         gzip "$i" || exit 1
         mv $i.gz $path/Archive || exit 1
 done
+
+# To automate this shell script use cron job.
+47 5 * * * /home/gaurav_kyariya/My_Scripting/Backup_project.sh
