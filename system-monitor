@@ -1,0 +1,34 @@
+#!/bin/bash
+echo "............MONITOR SERVER HEALTH CHECK........."
+
+date_var=$(date)
+process_var=$(ps aux)
+load_var=$(uptime)
+var1=$(whoami)
+ram=$(free -h -mt)
+disk=$(df -h)
+memory_use=$(ps aux --sort=-%mem | head -7)
+cpu_use=$(ps aux --sort=-%cpu | head -7)
+
+echo "......HOSTNAME......."
+echo "$HOSTNAME"
+
+echo "......DATE..........."
+echo "$date_var"
+
+echo "......LOAD TIME......"
+echo "$load_var"
+
+echo "......Whoami user...."
+echo "$var1"
+
+echo "......RAM............."
+echo "$ram"
+
+echo "......Memory utilization......."
+echo "$memory_use"
+
+echo "......CPU Utilization.........."
+echo "$cpu_use"
+
+echo "......Disk Space..............."
