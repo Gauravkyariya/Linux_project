@@ -1,0 +1,29 @@
+#!/bin/bash
+
+#Archive older file Archive large file.
+# In the given directory if you find a file more than a given size ex:20mb or files older than given days ex:10 days ,
+# then compress those file and move in a archive folder.
+
+#Variable store path
+path=/home/gaurav_kyariya/My_Scripting
+DEPTH=1
+
+#Check directory is present or not.
+if [ ! -d "$path" ]
+then
+        echo "This directory is not present.. $path"
+        exit 1
+fi
+
+# create archive folder if not present.
+if [ ! -d $path/Archive ]
+then
+        mkdir $path/Archive
+fi
+
+# find file larger than 8MB.
+for i in `find $path -maxdepth $DEPTH -type f -size +5M`
+do
+        gzip "$i" || exit 1
+        mv $i.gz $path/Archive || exit 1
+done
