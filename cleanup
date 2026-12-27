@@ -1,0 +1,13 @@
+Automated File Cleanup
+
+#!/bin/bash
+path=/home/gaurav_kyariya/My_Scripting
+if [ ! -d $path ]
+then
+        echo "This path does not present.."
+fi
+
+for i in `find $path -type f -name "*.log" -delete`
+do
+        echo "Logs are deleted sucessfully...."
+done
