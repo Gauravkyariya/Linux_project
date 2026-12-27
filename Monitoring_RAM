@@ -1,0 +1,14 @@
+#!/bin/bash
+
+#Monitoring Ram or Memory.
+
+my_space = $(free  -mt | grep "Total" | awk '{print $4}')
+
+th=4000
+
+if [[ $my_space -gt $th ]]
+then
+        echo "My space running low..."
+else
+        echo "My space is sufficient...."
+fi
