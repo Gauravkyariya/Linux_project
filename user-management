@@ -1,0 +1,71 @@
+#!/bin/bash
+# user management shell script
+
+while true
+do
+        echo "................USER MANAGEMENT SHELL SCRIPT............"
+        echo " Select Your choice...."
+        echo "1.Create User"
+        echo "2.User password"
+        echo "3.About user"
+        echo "4.Delete user"
+        echo "5.Exit"
+
+        read -p "Enter your choice." choice
+        case $choice in
+                1)
+                        read -p "enter user name:-" user
+                        if id "$user" &> /dev/nll
+                        then
+                                echo "user alreay exist.."
+                        else
+                                sudo useradd -m "$user"
+                                if [ $? -eq 0 ]
+                                then
+                                        echo "user created successfully.."
+                                else
+                                        echo "user does not created.."
+                                fi
+                        fi
+                        ;;
+
+                2)
+                        read -p "enter user name:-" user
+                        if id "$user" &> /dev/null
+                        then
+                                sudo passwd "$user"
+                        else
+                                echo "user does not exist."
+                        fi
+                        ;;
+                3)
+                        read -p "enter user name :-" user
+                        if id "$user" &> /dev/null
+                        then
+                                echo "user exist.."
+                                id "$user"
+                        else
+                                echo "user does not exist.."
+                        fi
+                        ;;
+                4)
+                        read -p "enter user name :-" user
+                        if id "$user" &> /dev/null
+                        then
+                                echo "user exist.."
+                                sudo userdel "$user"
+                        else
+                                echo "user does not exist.."
+                        fi
+                        ;;
+                5)
+                        echo "existing the user management system.."
+                        exit 0
+                        ;;
+                *)
+                        echo "enter correct valid number.."
+                        ;;
+
+        esac
+
+done
